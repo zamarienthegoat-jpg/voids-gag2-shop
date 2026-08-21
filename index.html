@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voids Gag2 Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07070b;color:#fff;font-family:Arial,sans-serif}
+header{background:#0b0b10;border-bottom:1px solid #292333;padding:18px;text-align:center;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900}.logo span{color:#9b5cff}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(circle,#32105c,#09090d 65%)}
+.hero h1{font-size:50px;margin:10px}.hero h1 span{color:#9b5cff}
+.hero p{color:#aaa;font-size:17px}
+.tabs{text-align:center;padding:20px}
+.tabs button,.add,.checkout{border:0;border-radius:12px;padding:12px 18px;margin:5px;font-weight:bold;cursor:pointer}
+.tabs button{background:#17131f;color:#fff;border:1px solid #38294b}
+.tabs button.active,.checkout{background:#8b4cff;color:#fff}
+.grid{max-width:1100px;margin:auto;padding:10px 20px 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#15131d,#0d0d12);border:1px solid #30283a;border-radius:20px;padding:18px;text-align:center}
+.pic{height:150px;border-radius:15px;background:#0a0a0f;display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:14px}
+.card h3{margin:8px}.price{font-size:22px;font-weight:900}
+.sale{color:#d6baff;font-size:13px;margin:7px}
+.add{width:100%;background:#fff;color:#08080b}
+.cart{position:fixed;right:18px;bottom:18px;background:#8b4cff;color:white;border:0;border-radius:50px;padding:15px 20px;font-weight:bold;z-index:10}
+#checkout{display:none;position:fixed;inset:0;background:#000b;z-index:20;padding:20px}
+.box{background:#12111a;border:1px solid #3a3048;border-radius:20px;max-width:600px;margin:30px auto;padding:25px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #393344;background:#09090d;color:#fff;margin:8px 0 15px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay button{padding:14px;border-radius:10px;background:#191720;color:#fff;border:1px solid #393344;font-weight:bold}
+.close{float:right;background:none;border:0;color:#fff;font-size:25px}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #292333}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VOIDS <span>GAG2</span> SHOP</div>
+</header>
+
+<section class="hero">
+<h1>VOIDS <span>GAG2</span> SHOP</h1>
+<p>Premium Grow a Garden 2 items • Luxury • Fast • Simple</p>
+</section>
+
+<div class="tabs">
+<button class="active" onclick="show('All',this)">✨ All</button>
+<button onclick="show('Pets',this)">🐾 Pets</button>
+<button onclick="show('Seeds',this)">🌱 Seeds</button>
+<button onclick="show('Gears',this)">⚙️ Gears</button>
+</div>
+
+<div id="products" class="grid"></div>
+
+<button class="cart" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+
+<div id="checkout">
+<div class="box">
+<button class="close" onclick="closeCart()">×</button>
+<h2>🛒 Checkout</h2>
+<div id="cartItems"></div>
+<h2 id="total">$0.00</h2>
+
+<label>Email for receipt</label>
+<input type="email" id="email" placeholder="Enter your email">
+
+<h3>Choose Payment Method</h3>
+<div class="pay">
+<button>💵 Cash App</button>
+<button> Apple Pay</button>
+<button>💳 Credit / Debit Card</button>
+<button>🪙 Robux</button>
+</div>
+
+<p style="color:#888;font-size:12px">
+Payment buttons will be connected to your real payment accounts after the store is published.
+</p>
+</div>
+</div>
+
+<footer>
+© 2026 Voids Gag2 Shop • Black • White • Purple
+</footer>
+
+<script>
+const items=[
+
+["Pets","🦊","Red Fox",0.10],
+["Pets","🌈","Rainbow Red Fox",1],
+["Pets","🦊","Big Reg Fox",5],
+["Pets","🔥","Mega Red Fox",15.99],
+["Pets","🐺","Wolf",0.10],
+["Pets","🐉","Shadow Dragon",30.99],
+["Pets","🐍","Ice Serpent",75],
+["Pets","🦝","Raccoon",3.87],
+["Pets","🐉","Black Dragon",9.75],
+["Pets","🦊","Kitsune",16.25],
+["Pets","🐼","Red Panda",6.50],
+
+["Pets","✨","Firefly",0.10],
+["Pets","🦊","Fox",0.10],
+["Pets","🐻","Bear",0.10],
+["Pets","🦅","Bald Eagle",0.10],
+["Pets","🐲","Golden Dragonfly",0.10],
+["Pets","🐒","Monkey",0.10],
+["Pets","🦄","Unicorn",0.10],
+
+["Seeds","🎋","Maple Bamboo",0.10],
+["Seeds","🎃","Atlantic Giant Pumpkin",0.20],
+["Seeds","🌲","Conifer Seed",0.50],
+["Seeds","🌹","Briar Rose",15],
+["Seeds","🔥","Dragon's Breath",2,"90% OFF"],
+["Seeds","🍎","Poison Apple",5],
+["Seeds","🌺","Pomegranate",5],
+["Seeds","🌿","Venom Spitter",8],
+["Seeds","🪴","Venus Fly Trap",6],
+["Seeds","🌶️","Ghost Pepper",4],
+["Seeds","🌹","Thorn Rose",12],
+["Seeds","⭐","Star Fruit",15],
+["Seeds","🌙","Moon Bloom",12],
+["Seeds","☀️","Sun Bloom",15],
+
+["Gears","💦","Super Sprinkler",0.10],
+["Gears","💧","Super Watering Can",0.10],
+["Gears","🍯","Super Syrup Sprinkler",0.10],
+["Gears","🍯","Super Syrup Watering Can",0.10],
+["Gears","💦","Legendary Sprinkler",0.10],
+["Gears","💧","Rare Sprinkler",0.10],
+["Gears","🛠️","Trowel",0.10]
+];
+
+let category="All";
+let cart={};
+
+function show(cat,button){
+category=cat;
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function render(){
+let list=items.filter(x=>category=="All"||x[0]==category);
+document.getElementById("products").innerHTML=list.map((x)=>{
+let i=items.indexOf(x);
+return `
+<div class="card">
+<div class="pic">${x[1]}</div>
+<h3>${x[2]}</h3>
+<div class="price">$${x[3].toFixed(2)}</div>
+${x[4]?`<div class="sale">🔥 ${x[4]}</div>`:""}
+<button class="add" onclick="add(${i})">ADD TO CART</button>
+</div>`;
+}).join("");
+}
+
+function add(i){
+cart[i]=(cart[i]||0)+1;
+update();
+}
+
+function update(){
+document.getElementById("count").textContent=
+Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function openCart(){
+document.getElementById("checkout").style.display="block";
+let total=0;
+let html="";
+Object.entries(cart).forEach(([i,q])=>{
+let x=items[i];
+total+=x[3]*q;
+html+=`<p>${x[1]} <b>${x[2]}</b> × ${q} — $${(x[3]*q).toFixed(2)}</p>`;
+});
+document.getElementById("cartItems").innerHTML=
+html||"<p>Your cart is empty.</p>";
+document.getElementById("total").textContent="$"+total.toFixed(2);
+}
+
+function closeCart(){
+document.getElementById("checkout").style.display="none";
+}
+
+render();
+</script>
+
+</body>
+</html>
